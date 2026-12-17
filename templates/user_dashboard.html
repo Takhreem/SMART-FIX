@@ -1,0 +1,315 @@
+{% extends 'base.html' %}
+{% block title %}User Dashboard - SMART FIX{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-grow">
+
+    <!-- Top Header & Gamification Stats -->
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+        <div>
+            <h1 class="text-3xl font-extrabold text-gray-900 tracking-tight">Your Dashboard</h1>
+            <p class="text-sm text-gray-500 mt-1">Report issues, track contributions, and govern your community.</p>
+        </div>
+        <div class="flex gap-4">
+            <a href="{{ url_for('leaderboard') }}"
+                class="bg-indigo-50 border border-indigo-100 rounded-2xl p-4 flex items-center shadow-sm hover:shadow-md transition-shadow">
+                <div class="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center mr-3 text-2xl">🏆
+                </div>
+                <div>
+                    <p class="text-indigo-900 text-xs font-bold uppercase tracking-wider">Rankings</p>
+                    <p class="text-indigo-700 text-sm font-medium">View Global</p>
+                </div>
+            </a>
+            <div
+                class="bg-gradient-to-r from-yellow-400 to-orange-500 rounded-2xl p-4 flex items-center shadow-lg transform hover:scale-105 transition-transform cursor-default">
+                <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mr-4">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
+                        </path>
+                    </svg>
+                </div>
+                <div>
+                    <p class="text-white text-xs uppercase font-bold tracking-wider opacity-80">Civic Points</p>
+                    <p class="text-white text-3xl font-black leading-none">{{ points }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications Banner Area -->
+    {% if notifications %}
+    <div class="mb-8">
+        <h3 class="text-sm font-bold text-gray-500 uppercase tracking-wider mb-3">Recent Alerts</h3>
+        <div class="flex flex-col gap-2">
+            {% for n in notifications %}
+            <div
+                class="bg-blue-50 border border-blue-100 text-blue-800 px-4 py-3 rounded-xl flex items-center shadow-sm">
+                <svg class="w-5 h-5 mr-3 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <div class="flex-grow text-sm">{{ n.message }}</div>
+                <div class="text-xs text-blue-400 font-medium ml-4">{{ n.created_at[:10] }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+        <!-- Report Form Column -->
+        <div class="lg:col-span-1">
+            <div class="bg-white rounded-3xl shadow-sm border border-gray-100 p-6 sticky top-24">
+                <h2 class="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                    </svg>
+                    Report New Issue
+                </h2>
+
+                <form action="{{ url_for('report_issue') }}" method="POST" enctype="multipart/form-data"
+                    class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Issue Photo</label>
+                        <input type="file" name="image" id="issue-image" required accept="image/*"
+                            class="block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-primary hover:file:bg-indigo-100 bg-gray-50 border border-gray-200 rounded-xl cursor-pointer p-2 shadow-sm">
+                    </div>
+
+                    <div>
+                        <label for="title" class="block text-sm font-medium text-gray-700">Issue Title</label>
+                        <input type="text" name="title" id="title" required
+                            class="mt-1 block w-full border border-gray-300 rounded-lg shadow-sm py-2 px-3 focus:outline-none focus:ring-primary focus:border-primary sm:text-sm transition-all"
+                            placeholder="E.g. Large Pothole on Main St">
+                    </div>
+
+                    <div>
+                        <label for="category" class="block text-sm font-medium text-gray-700">Category</label>
+                        <select name="category" id="category"
+                            class="mt-1 block w-full bg-white border border-gray-300 rounded-lg shadow-sm py-2 px-3 focus:outline-none focus:ring-primary focus:border-primary sm:text-sm transition-all text-gray-700">
+                            <option value="Other / General">Auto-detect via AI</option>
+                            <option value="Road (Pothole)">Road (Pothole)</option>
+                            <option value="Waste (Garbage)">Waste (Garbage)</option>
+                            <option value="Electrical (Lighting)">Electrical (Lighting)</option>
+                            <option value="Water Leak">Water Leak</option>
+                            <option value="Other / General">Other / General</option>
+                        </select>
+                        <input type="hidden" name="confidence" id="confidence-input" value="0">
+                        <span id="ai-confidence" class="mt-1 block text-sm font-bold text-primary"></span>
+                    </div>
+
+                    <div>
+                        <label for="location" class="block text-sm font-medium text-gray-700">Location Area</label>
+                        <select name="location" id="location" required
+                            class="mt-1 block w-full bg-white border border-gray-300 rounded-lg shadow-sm py-2 px-3 focus:outline-none focus:ring-primary focus:border-primary sm:text-sm transition-all text-gray-700">
+                            <option value="" disabled selected>Select an area</option>
+                            <option value="Central">Central</option>
+                            <option value="North Zone">North Zone</option>
+                            <option value="South Zone">South Zone</option>
+                            <option value="East Zone">East Zone</option>
+                            <option value="West Zone">West Zone</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="description" class="block text-sm font-medium text-gray-700">Description</label>
+                        <textarea name="description" id="description" rows="3" required
+                            class="mt-1 block w-full border border-gray-300 rounded-lg shadow-sm py-2 px-3 focus:outline-none focus:ring-primary focus:border-primary sm:text-sm transition-all"
+                            placeholder="Provide details..."></textarea>
+                    </div>
+
+                    <div class="bg-yellow-50 p-3 rounded-lg border border-yellow-200 text-xs text-yellow-800">
+                        <strong>Duplicate Check Active:</strong> Filing identical issues at exact locations will prompt
+                        an auto-reject. Please upvote instead!
+                    </div>
+
+                    <button type="submit"
+                        class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-md text-sm font-medium text-white bg-primary hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-transform active:scale-95">
+                        Submit Report
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Tracking Column -->
+        <div class="lg:col-span-2 space-y-6">
+            <h2 class="text-xl font-bold text-gray-900 flex items-center gap-2">
+                <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01">
+                    </path>
+                </svg>
+                Community Issues Feed
+            </h2>
+
+            {% if complaints %}
+            <div class="grid grid-cols-1 gap-4">
+                {% for c in complaints %}
+                <div
+                    class="bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-gray-100 overflow-hidden flex flex-col md:flex-row group">
+
+                    <!-- Image Block -->
+                    <div class="w-full md:w-48 h-48 md:h-auto relative overflow-hidden flex-shrink-0 bg-gray-100">
+                        <img src="{{ c.image }}" alt="Issue"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+
+                        <!-- Dynamic Tagging System Badge -->
+                        {% if c.status == 'Resolved' %}
+                        <div
+                            class="absolute top-2 right-2 bg-green-500 text-white text-xs px-2 py-1 rounded-full font-bold shadow-sm backdrop-blur-sm">
+                            Resolved</div>
+                        {% elif c.status == 'Completed' %}
+                        <div
+                            class="absolute top-2 right-2 bg-emerald-500 text-white text-xs px-2 py-1 rounded-full font-bold shadow-sm backdrop-blur-sm">
+                            Reviewing</div>
+                        {% elif c.status in ['Traveling', 'Working', 'Assigned', 'In Progress'] %}
+                        <div
+                            class="absolute top-2 right-2 bg-blue-500 text-white text-xs px-2 py-1 rounded-full font-bold shadow-sm backdrop-blur-sm animate-pulse">
+                            {{ c.status }}</div>
+                        {% else %}
+                        <div
+                            class="absolute top-2 right-2 bg-gray-500 text-white text-xs px-2 py-1 rounded-full font-bold shadow-sm backdrop-blur-sm">
+                            Pending</div>
+                        {% endif %}
+
+                        <!-- AI Label Badge -->
+                        <div
+                            class="absolute bottom-2 left-2 bg-black/70 backdrop-blur-md text-white px-2 py-1 rounded text-xs flex items-center font-medium shadow">
+                            <svg class="w-3 h-3 mr-1 text-purple-400" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                            AI Conf: {{ c.confidence }}% ({{ c.category }})
+                        </div>
+                        
+                        {% if c.status == 'Resolved' and c.completion_image %}
+                        <div class="absolute inset-0 bg-black/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                            <div class="text-center p-2">
+                                <span class="text-white text-xs font-bold mb-1 block">Completion Proof:</span>
+                                <img src="{{ c.completion_image }}" class="w-24 h-24 object-cover rounded shadow-lg border border-gray-600">
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Data Block -->
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-1">
+                                <h3 class="text-lg font-bold text-gray-900 leading-tight">{{ c.title }}</h3>
+
+                                {% if c.priority_badge == 'High' %}
+                                <span
+                                    class="px-2 py-1 bg-red-100 text-red-800 text-[10px] font-bold uppercase rounded whitespace-nowrap">High
+                                    Priority</span>
+                                {% elif c.priority_badge == 'Medium' %}
+                                <span
+                                    class="px-2 py-1 bg-yellow-100 text-yellow-800 text-[10px] font-bold uppercase rounded whitespace-nowrap">Med
+                                    Priority</span>
+                                {% else %}
+                                <span
+                                    class="px-2 py-1 bg-green-100 text-green-800 text-[10px] font-bold uppercase rounded whitespace-nowrap">Low
+                                    Priority</span>
+                                {% endif %}
+                            </div>
+                            <p class="text-sm text-gray-500 mb-3 line-clamp-2">{{ c.description }}</p>
+
+                            <div class="flex items-center text-xs text-gray-500 border border-gray-100 bg-gray-50 p-2 rounded-lg inline-flex">
+                            <svg class="w-4 h-4 mr-2 text-primary flex-shrink-0" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z">
+                                </path>
+                            </svg>
+                            <span class="font-medium text-gray-700">{{ c.location }}</span>
+                        </div>
+                    </div>
+
+                    <!-- Upvote Strip -->
+                    <div class="mt-4 flex items-center gap-4 flex-wrap border-t border-gray-100 pt-3">
+                        <div
+                            class="flex items-center text-xs font-medium text-gray-500 border border-gray-200 rounded-full px-3 py-1 bg-white">
+                            <svg class="w-3.5 h-3.5 mr-1.5 text-orange-500" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                            </svg>
+                            Score: {{ c.priority }}
+                        </div>
+                        <form action="{{ url_for('vote_issue', issue_id=c.id) }}" method="POST" class="ml-auto">
+                            <button type="submit" {% if c.status=='Resolved' %}disabled{% endif %}
+                                class="inline-flex items-center gap-1 px-4 py-1.5 text-xs font-bold text-pink-600 bg-pink-50 hover:bg-pink-100 border border-pink-200 rounded-full transition-colors {% if c.status == 'Resolved' %}opacity-50 cursor-not-allowed{% endif %}">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z"
+                                        clip-rule="evenodd"></path>
+                                </svg>
+                                {{ c.votes }} Upvotes
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Rate Worker Form -->
+                    {% if c.status == 'Resolved' and c.has_feedback == 0 and session.get('user_id') == c.user_id %}
+                    <div class="mt-3 bg-indigo-50 border border-indigo-100 p-3 rounded-xl">
+                        <h4 class="text-xs font-bold text-indigo-800 mb-2">Rate Assigned Worker</h4>
+                        <form action="{{ url_for('submit_feedback') }}" method="POST" class="flex flex-col gap-2">
+                            <input type="hidden" name="complaint_id" value="{{ c.id }}">
+                            <div class="flex items-center gap-2">
+                                <select name="rating"
+                                    class="text-xs border-gray-300 rounded-md shadow-sm focus:border-primary focus:ring-primary w-24 p-1">
+                                    <option value="5">⭐⭐⭐⭐⭐</option>
+                                    <option value="4">⭐⭐⭐⭐</option>
+                                    <option value="3">⭐⭐⭐</option>
+                                    <option value="2">⭐⭐</option>
+                                    <option value="1">⭐</option>
+                                </select>
+                                <input type="text" name="comments" placeholder="Add a comment..."
+                                    class="flex-grow text-xs border-gray-300 rounded-md shadow-sm focus:border-primary focus:ring-primary px-2 py-1.5"
+                                    required>
+                            </div>
+                            <button type="submit"
+                                class="bg-primary text-white text-xs px-3 py-1.5 rounded-lg font-bold hover:bg-indigo-700 transition w-full sm:w-auto self-end mt-1">Submit
+                                Full Review</button>
+                        </form>
+                    </div>
+                    {% elif c.status == 'Resolved' and c.has_feedback > 0 %}
+                    <div class="mt-3 text-[10px] text-green-600 font-bold px-2">✓ User Feedback Logged</div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="bg-white rounded-2xl border border-gray-100 p-12 text-center shadow-sm">
+            <svg class="w-16 h-16 mx-auto text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                    d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
+                </path>
+            </svg>
+            <h3 class="text-lg font-medium text-gray-900">No issues reported yet</h3>
+            <p class="mt-1 text-gray-500">Your community feed will appear here as incidents are mapped.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+</div>
+
+<script>
+    // JS Logic specific to this page can reside in main.js but placed inline for clarity
+    function getMockLocation() {
+        const locations = ["101 Main St", "Downtown Market Square", "Central Park West", "Route 66 Hwy Overpass", "Oakwood Lane & 3rd"];
+        const input = document.getElementById('location');
+        input.value = "Locating...";
+        input.disabled = true;
+
+        setTimeout(() => {
+            input.value = locations[Math.floor(Math.random() * locations.length)];
+            input.disabled = false;
+        }, 800);
+    }
+</script>
+{% endblock %}

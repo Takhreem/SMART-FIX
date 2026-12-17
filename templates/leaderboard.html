@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Gamification Leaderboard - SMART FIX{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full flex-grow">
+    
+    <div class="text-center mb-12">
+        <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-tr from-yellow-400 to-orange-500 text-white shadow-lg mb-6">
+            <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+        </div>
+        <h1 class="text-4xl font-extrabold text-gray-900 tracking-tight">Citizen Leaderboard</h1>
+        <p class="text-lg text-gray-500 mt-2 max-w-2xl mx-auto">See who is making the biggest impact in our city. Earn points by logging valid issues and rallying your community through upvotes!</p>
+    </div>
+
+    <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-gray-100 relative">
+        <!-- Decoration -->
+        <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500"></div>
+
+        <ul class="divide-y divide-gray-100">
+            {% for user in users %}
+                <li class="flex items-center justify-between p-6 hover:bg-gray-50 transition-colors {% if loop.index == 1 %}bg-yellow-50/30{% endif %}">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl font-bold mr-6 flex-shrink-0 shadow-sm
+                            {% if loop.index == 1 %}bg-yellow-100 text-yellow-600{% elif loop.index == 2 %}bg-gray-100 text-gray-600{% elif loop.index == 3 %}bg-orange-100 text-orange-600{% else %}bg-blue-50 text-blue-500{% endif %}">
+                            #{{ loop.index }}
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-900 flex items-center">
+                                {{ user.name }}
+                                {% if loop.index == 1 %}<span class="ml-2 text-xl" title="Top Contributor">👑</span>{% endif %}
+                            </h3>
+                            <p class="text-sm text-gray-500">Citizen Reporter</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <span class="block text-3xl font-black text-gray-900 tracking-tight">{{ user.points }}</span>
+                        <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">PTS</span>
+                    </div>
+                </li>
+            {% endfor %}
+            
+            {% if not users %}
+                <li class="p-12 text-center text-gray-500 font-medium">No citizens rank registered on the board yet!</li>
+            {% endif %}
+        </ul>
+    </div>
+</div>
+{% endblock %}

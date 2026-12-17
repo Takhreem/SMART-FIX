@@ -1,0 +1,5 @@
+Flask
+Werkzeug
+Pillow
+google-genai
+python-dotenv

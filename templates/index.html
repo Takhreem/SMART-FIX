@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+{% block title %}SMART FIX - Civic Issue Reporting{% endblock %}
+
+{% block content %}
+<div class="relative overflow-hidden flex-grow flex flex-col items-center">
+    <!-- Hero Section -->
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[600px] max-w-5xl overflow-hidden -z-10 pointer-events-none">
+        <div class="absolute top-[20%] left-[10%] w-72 h-72 bg-primary/20 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob"></div>
+        <div class="absolute top-[30%] right-[10%] w-72 h-72 bg-secondary/20 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-2000"></div>
+        <div class="absolute bottom-[20%] left-[40%] w-72 h-72 bg-pink-400/20 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-4000"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 text-center relative z-10 w-full">
+        <h1 class="text-5xl md:text-7xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-primary to-purple-600 mb-6 drop-shadow-sm tracking-tight leading-tight">
+            Report. Track. Fix.
+        </h1>
+        <p class="mt-4 text-xl md:text-2xl text-gray-600 max-w-3xl mx-auto font-light leading-relaxed mb-10">
+            A smarter way to improve your community. Our advanced platform integrates AI detection, real-time tracking, and gamification to resolve civic issues faster.
+        </p>
+        <div class="flex justify-center">
+        {% if not session.get('user_id') %}
+            <a href="{{ url_for('login') }}" class="px-10 py-4 bg-gradient-to-r from-primary to-indigo-600 border border-transparent rounded-full font-bold text-white shadow-[0_10px_20px_rgba(79,70,229,0.3)] hover:shadow-[0_15px_30px_rgba(79,70,229,0.4)] hover:-translate-y-1 transition-all duration-300 transform text-xl">
+                Get Started
+            </a>
+        {% endif %}
+        </div>
+    </div>
+
+    <!-- Features Grid -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full relative z-10">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl font-bold text-gray-900">Platform Features</h2>
+            <div class="h-1 w-20 bg-primary mx-auto mt-4 rounded-full"></div>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Card 1 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                <div class="text-3xl mb-4">📍</div>
+                <h3 class="text-lg font-bold text-gray-900 mb-2">Report Issues</h3>
+                <p class="text-sm text-gray-500">Easily log local issues via image upload and precise location tracking.</p>
+            </div>
+            <!-- Card 2 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                <div class="text-3xl mb-4">📊</div>
+                <h3 class="text-lg font-bold text-gray-900 mb-2">Track Status</h3>
+                <p class="text-sm text-gray-500">Follow the lifecycle of an issue from Pending to Resolved.</p>
+            </div>
+            <!-- Card 3 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                <div class="text-3xl mb-4">🔔</div>
+                <h3 class="text-lg font-bold text-gray-900 mb-2">Notifications</h3>
+                <p class="text-sm text-gray-500">Receive instantly updated notifications when a worker picks up your report.</p>
+            </div>
+            <!-- Card 4 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                <div class="text-3xl mb-4">📥</div>
+                <h3 class="text-lg font-bold text-gray-900 mb-2">Admin Dashboard</h3>
+                <p class="text-sm text-gray-500">Powerful analytics and tools for cities to govern and filter community faults.</p>
+            </div>
+            <!-- Card 5 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                <div class="text-3xl mb-4">👷</div>
+                <h3 class="text-lg font-bold text-gray-900 mb-2">Task Assignment</h3>
+                <p class="text-sm text-gray-500">Admins securely route and assign high-level tasks to validated local workers.</p>
+            </div>
+            <!-- Card 6 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                <div class="text-3xl mb-4">📋</div>
+                <h3 class="text-lg font-bold text-gray-900 mb-2">Worker Updates</h3>
+                <p class="text-sm text-gray-500">Interactive modules allowing workers to submit photographic proof of repair.</p>
+            </div>
+            <!-- Card 7 -->
+            <div class="bg-gradient-to-br from-indigo-50 to-white rounded-2xl p-6 shadow-sm border border-indigo-100 hover:shadow-md transition-shadow">
+                <div class="text-3xl mb-4">🚀</div>
+                <h3 class="text-lg font-bold text-indigo-900 mb-2">AI Detection</h3>
+                <p class="text-sm text-indigo-700">Algorithms map keywords and files to automatically classify fault types.</p>
+            </div>
+            <!-- Card 8 -->
+            <div class="bg-gradient-to-br from-indigo-50 to-white rounded-2xl p-6 shadow-sm border border-indigo-100 hover:shadow-md transition-shadow">
+                <div class="text-3xl mb-4">📈</div>
+                <h3 class="text-lg font-bold text-indigo-900 mb-2">Priority Scoring</h3>
+                <p class="text-sm text-indigo-700">Dynamic score calculations based on predefined severity and active votes.</p>
+            </div>
+            <!-- Card 9 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                <div class="text-3xl mb-4">🗺️</div>
+                <h3 class="text-lg font-bold text-gray-900 mb-2">Heatmap Viz</h3>
+                <p class="text-sm text-gray-500">View dense hotspot clusters and generalized visual geographical reports.</p>
+            </div>
+            <!-- Card 10 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                <div class="text-3xl mb-4">🧾</div>
+                <h3 class="text-lg font-bold text-gray-900 mb-2">Duplicate Auth</h3>
+                <p class="text-sm text-gray-500">Prevent spam by alerting users tracking exact duplicated local hazards.</p>
+            </div>
+            <!-- Card 11 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                <div class="text-3xl mb-4">🧑‍🤝‍🧑</div>
+                <h3 class="text-lg font-bold text-gray-900 mb-2">Community Voting</h3>
+                <p class="text-sm text-gray-500">Amplify complaints you agree with using an upvote community trigger.</p>
+            </div>
+            <!-- Card 12 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                <div class="text-3xl mb-4">📡</div>
+                <h3 class="text-lg font-bold text-gray-900 mb-2">Real-Time Sync</h3>
+                <p class="text-sm text-gray-500">Worker routes from Assigned -> Traveling -> Working are mapped securely.</p>
+            </div>
+            <!-- Card 13 -->
+            <div class="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-2xl p-6 shadow-sm border border-yellow-200 hover:shadow-md transition-shadow lg:col-span-4 max-w-2xl mx-auto text-center mt-4">
+                <div class="text-4xl mb-4 flex justify-center">🏆</div>
+                <h3 class="text-xl font-bold text-yellow-900 mb-2">Gamification Engine</h3>
+                <p class="text-sm text-yellow-800">Earn up to 10 points per logged compliant and +5 points passively per upvote garnered from peers. Command the leaderboard!</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    @keyframes blob {
+        0% { transform: translate(0px, 0px) scale(1); }
+        33% { transform: translate(30px, -50px) scale(1.1); }
+        66% { transform: translate(-20px, 20px) scale(0.9); }
+        100% { transform: translate(0px, 0px) scale(1); }
+    }
+    .animate-blob { animation: blob 7s infinite; }
+    .animation-delay-2000 { animation-delay: 2s; }
+    .animation-delay-4000 { animation-delay: 4s; }
+</style>
+{% endblock %}
